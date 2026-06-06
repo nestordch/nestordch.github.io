@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Botiquín Emocional</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       PANTALLA 1: HOME
+  ═══════════════════════════════════════════ -->
+  <main id="screen-home" class="screen active">
+
+    <div class="bg-glow"></div>
+
+    <section class="hero">
+
+      <span class="burbuja">Espacio de escucha y apoyo</span>
+
+      <h1 class="titulo">
+        Botiquín
+        <em>Emocional</em>
+      </h1>
+
+      <p class="subtitulo">
+        Comparte experiencias de manera anónima,<br>
+        encuentra apoyo y ayuda a otros estudiantes.
+      </p>
+
+      <div class="actions">
+        <button id="btnLogin"    class="btn btn-primary">Iniciar Sesión</button>
+        <button id="btnRegister" class="btn btn-secondary">Registrarse</button>
+        <button id="btnGuest"    class="btn btn-outline">Solo Visitar</button>
+      </div>
+
+      <p class="home-footer">
+        Un espacio seguro para estudiantes · Todo es anónimo
+      </p>
+
+    </section>
+  </main>
+
+
+  <!-- ═══════════════════════════════════════════
+       PANTALLA 2: REGISTRO
+  ═══════════════════════════════════════════ -->
+  <main id="screen-register" class="screen">
+
+    <header class="nav-header">
+      <button class="back-btn" data-to="home">← Volver</button>
+      <span class="nav-title">Botiquín Emocional</span>
+    </header>
+
+    <div class="form-wrapper">
+      <div class="form-card">
+
+        <div class="form-card-top">
+          <h2>Crear cuenta</h2>
+          <p>Tu información es privada. Solo tú y el sistema la verán.</p>
+        </div>
+
+        <div class="form-fields" id="form-register">
+
+          <div class="field-group">
+            <label class="field-label" for="reg-apodo">Apodo <span class="req">*</span></label>
+            <input class="field-input" id="reg-apodo" type="text"
+              placeholder="¿Cómo quieres que te llamen?" maxlength="30" autocomplete="off">
+            <span class="field-hint">Solo tú decides cómo te ven los demás</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="reg-email">Correo electrónico <span class="req">*</span></label>
+            <input class="field-input" id="reg-email" type="email"
+              placeholder="tucorreo@ejemplo.com" autocomplete="off">
+            <span class="field-hint">No se mostrará públicamente</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="reg-nacimiento">Fecha de nacimiento <span class="req">*</span></label>
+            <input class="field-input" id="reg-nacimiento" type="date">
+            <span class="field-hint">Debes tener entre 11 y 17 años</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="reg-pass">Contraseña <span class="req">*</span></label>
+            <div class="input-pass-wrap">
+              <input class="field-input" id="reg-pass" type="password"
+                placeholder="Mínimo 6 caracteres" maxlength="60">
+              <button class="toggle-pass" type="button" data-target="reg-pass">👁</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="reg-pass2">Confirmar contraseña <span class="req">*</span></label>
+            <div class="input-pass-wrap">
+              <input class="field-input" id="reg-pass2" type="password"
+                placeholder="Repite tu contraseña" maxlength="60">
+              <button class="toggle-pass" type="button" data-target="reg-pass2">👁</button>
+            </div>
+          </div>
+
+          <!-- Mensaje de error -->
+          <div class="form-error hidden" id="reg-error"></div>
+
+          <button class="btn btn-primary btn-full" id="btnDoRegister">Crear mi cuenta</button>
+
+          <p class="form-switch">
+            ¿Ya tienes cuenta?
+            <button class="link-btn" data-to="login">Inicia sesión aquí</button>
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ═══════════════════════════════════════════
+       PANTALLA 3: INICIO DE SESIÓN
+  ═══════════════════════════════════════════ -->
+  <main id="screen-login" class="screen">
+
+    <header class="nav-header">
+      <button class="back-btn" data-to="home">← Volver</button>
+      <span class="nav-title">Botiquín Emocional</span>
+    </header>
+
+    <div class="form-wrapper">
+      <div class="form-card">
+
+        <div class="form-card-top">
+          <h2>Bienvenido de vuelta</h2>
+          <p>Nos alegra que vuelvas a este espacio.</p>
+        </div>
+
+        <div class="form-fields" id="form-login">
+
+          <div class="field-group">
+            <label class="field-label" for="log-email">Correo electrónico</label>
+            <input class="field-input" id="log-email" type="email"
+              placeholder="tucorreo@ejemplo.com">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="log-pass">Contraseña</label>
+            <div class="input-pass-wrap">
+              <input class="field-input" id="log-pass" type="password"
+                placeholder="Tu contraseña">
+              <button class="toggle-pass" type="button" data-target="log-pass">👁</button>
+            </div>
+          </div>
+
+          <!-- Mensaje de error -->
+          <div class="form-error hidden" id="log-error"></div>
+
+          <button class="btn btn-primary btn-full" id="btnDoLogin">Ingresar</button>
+
+          <p class="form-switch">
+            ¿No tienes cuenta?
+            <button class="link-btn" data-to="register">Regístrate aquí</button>
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ═══════════════════════════════════════════
+       PANTALLA 4: FORO (visitante y usuario)
+       — contenido se construye desde app.js —
+  ═══════════════════════════════════════════ -->
+  <main id="screen-forum" class="screen">
+
+    <header class="nav-header forum-nav">
+      <span class="nav-title">Botiquín <em>Emocional</em></span>
+      <div class="nav-right">
+        <!-- Se rellena desde JS según rol -->
+        <span id="forum-user-badge"></span>
+        <button id="btnForumLogout" class="back-btn hidden">Salir</button>
+      </div>
+    </header>
+
+    <!-- Barra de estado para visitantes -->
+    <div id="guest-banner" class="guest-banner hidden">
+      🔒 Estás en modo visitante —
+      <button class="link-btn" data-to="register">Regístrate</button>
+      para reaccionar, comentar y publicar.
+    </div>
+
+    <div class="forum-body">
+
+      <div class="forum-intro">
+        <h2>Experiencias compartidas</h2>
+        <p>Todo lo que lees aquí fue escrito con valentía. Trata cada historia con respeto.</p>
+      </div>
+
+      <!-- Botón crear publicación (solo usuarios registrados) -->
+      <div id="btn-new-post-wrap" class="hidden">
+        <button class="btn btn-primary" id="btnNewPost">+ Nueva publicación</button>
+      </div>
+
+      <!-- Lista de publicaciones -->
+      <div id="forum-posts">
+        <!-- Se rellena desde JS -->
+      </div>
+
+    </div>
+  </main>
+
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
